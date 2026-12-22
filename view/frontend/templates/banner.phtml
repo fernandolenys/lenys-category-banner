@@ -1,0 +1,18 @@
+<?php if($block->hasCategoryBanner()): ?>
+    <div id="category_banner" style="display:none;width:100%;">
+
+        <?= $block->getBannerHtml() ?>
+
+    </div>
+
+    <script>
+        require(['jquery'],function($){
+
+            $(".products.list li.product-item:nth-child(<?= $block->getPosition() ?? 1 ?>)").before($("#category_banner"));
+            $("#category_banner").show();
+
+        });
+
+    </script>
+
+<?php endif; ?>
