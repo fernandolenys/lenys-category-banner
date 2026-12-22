@@ -80,10 +80,28 @@ class CategoryBanner extends \Magento\Framework\View\Element\Template{
             ->toHtml();
     }
 
+    /**
+     * Banner position in the product list: 0 = after the last product, N = before the Nth product.
+     * Empty or invalid values fall back to 1 (before the first product).
+     *
+     * @return int
+     */
     public function getPosition()
     {
         $category = $this->getCurrentCategory();
-        return $category->getCategoryBannerPosition();
+        $position = $category ? trim((string)$category->getCategoryBannerPosition()) : '';
+
+        return ctype_digit($position) ? (int)$position : 1;
+    }
+
+    /**
+     * Whether the banner goes after the last product of the list
+     *
+     * @return bool
+     */
+    public function isLastPosition()
+    {
+        return $this->getPosition() === 0;
     }
 
     public function getBannerHtml()

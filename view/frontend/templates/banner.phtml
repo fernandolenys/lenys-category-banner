@@ -10,7 +10,11 @@
     <script>
         require(['jquery'],function($){
 
-            $(".products.list li.product-item:nth-child(<?= $block->getPosition() ?? 1 ?>)").before($("#category_banner"));
+<?php if ($block->isLastPosition()): ?>
+            $(".products.list li.product-item:last").after($("#category_banner"));
+<?php else: ?>
+            $(".products.list li.product-item:nth-child(<?= (int)$block->getPosition() ?>)").before($("#category_banner"));
+<?php endif; ?>
             $("#category_banner").show();
 
         });

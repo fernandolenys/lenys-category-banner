@@ -16,7 +16,7 @@
             <settings>
                 <label translate="true">Banner Content</label>
                 <dataScope>category_banner_content</dataScope>
-                
+
             </settings>
             <formElements>
                 <wysiwyg>
@@ -37,6 +37,7 @@
 					<item name="dataType" xsi:type="string">string</item>
 					<item name="formElement" xsi:type="string">input</item>
 					<item name="label" xsi:type="string" translate="true">Banner position </item>
+					<item name="notice" xsi:type="string" translate="true">Position in the category product list where the banner is inserted: it is shown before the product at this position (e.g. 3 = before the 3rd product). Use 0 to show it after the last product. Default: 1 (before the first product). If the number is greater than the products on the page, the banner is shown after the list.</item>
 				</item>
 			</argument>
 		</field>
