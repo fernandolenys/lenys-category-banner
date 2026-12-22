@@ -42,7 +42,42 @@ class CategoryBanner extends \Magento\Framework\View\Element\Template{
     public function hasCategoryBanner()
     {
         $category = $this->getCurrentCategory();
-        return $category->getCategoryBannerContent() ? true : false ;
+        if (!$category) {
+            return false;
+        }
+
+        return $category->getCategoryBannerContent() || $this->getCmsBlockId();
+    }
+
+    /**
+     * ID of the CMS block selected for the current category's banner, or null
+     *
+     * @return int|null
+     */
+    public function getCmsBlockId()
+    {
+        $category = $this->getCurrentCategory();
+        $blockId = $category ? (int)$category->getCategoryBannerBlock() : 0;
+
+        return $blockId > 0 ? $blockId : null;
+    }
+
+    /**
+     * HTML of the selected CMS block (empty if the block is disabled or not assigned to the current store)
+     *
+     * @return string
+     */
+    public function getCmsBlockHtml()
+    {
+        $blockId = $this->getCmsBlockId();
+        if (!$blockId) {
+            return '';
+        }
+
+        return $this->getLayout()
+            ->createBlock(\Magento\Cms\Block\Block::class)
+            ->setBlockId($blockId)
+            ->toHtml();
     }
 
     public function getPosition()
@@ -54,7 +89,9 @@ class CategoryBanner extends \Magento\Framework\View\Element\Template{
     public function getBannerHtml()
     {
         $category = $this->getCurrentCategory();
-        return $this->_filterProvider->getPageFilter()->filter($category->getCategoryBannerContent());
+        $content = (string)$category->getCategoryBannerContent();
+
+        return $content !== '' ? $this->_filterProvider->getPageFilter()->filter($content) : '';
     }
 
 
